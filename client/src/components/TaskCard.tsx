@@ -1,16 +1,19 @@
 import { type Task } from "@shared/schema";
 import { Checkbox } from "@/components/ui/checkbox";
 import { cn } from "@/lib/utils";
-import { GripVertical, Clock } from "lucide-react";
+import { GripVertical, Clock, MoreVertical } from "lucide-react";
 import { useState } from "react";
 import { useDraggable } from "@dnd-kit/core";
 import { CSS } from "@dnd-kit/utilities";
+import { Button } from "@/components/ui/button";
+import { EditTaskDialog } from "./EditTaskDialog";
 
 interface TaskCardProps {
   task: Task;
   variant?: "compact" | "comfortable" | "spacious";
   onToggle?: (id: string, completed: boolean) => void;
   onUpdate?: (id: string, updates: Partial<Task>) => void;
+  onDelete?: (id: string) => void;
   className?: string;
   draggable?: boolean;
 }
@@ -20,12 +23,14 @@ export function TaskCard({
   variant = "comfortable", 
   onToggle, 
   onUpdate,
+  onDelete,
   className,
   draggable = true
 }: TaskCardProps) {
   const [isEditing, setIsEditing] = useState(false);
   const [editedTitle, setEditedTitle] = useState(task.title);
   const [isHovered, setIsHovered] = useState(false);
+  const [showEditDialog, setShowEditDialog] = useState(false);
 
   const { attributes, listeners, setNodeRef, transform, isDragging } = useDraggable({
     id: task.id,
@@ -116,39 +121,73 @@ export function TaskCard({
             </div>
           )}
           
-          {(task.timeEstimate || task.category || task.tags) && (
-            <div className="flex items-center gap-2 mt-1 text-xs text-muted-foreground">
-              {task.timeEstimate && (
-                <div className="flex items-center gap-1" data-testid={`task-time-${task.id}`}>
-                  <Clock className="w-3 h-3" />
-                  <span className="font-mono">{task.timeEstimate}m</span>
-                </div>
+          {(task.description || task.timeEstimate || task.category || task.tags) && (
+            <div className="space-y-1 mt-1">
+              {task.description && (
+                <p className="text-sm text-muted-foreground line-clamp-2" data-testid={`task-description-${task.id}`}>
+                  {task.description}
+                </p>
               )}
-              {task.category && (
-                <span 
-                  className="px-2 py-0.5 rounded-full bg-muted text-muted-foreground"
-                  data-testid={`task-category-${task.id}`}
-                >
-                  {task.category}
-                </span>
-              )}
-              {task.tags && task.tags.length > 0 && (
-                <div className="flex gap-1">
-                  {task.tags.map((tag, i) => (
+              {(task.timeEstimate || task.category || task.tags) && (
+                <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                  {task.timeEstimate && (
+                    <div className="flex items-center gap-1" data-testid={`task-time-${task.id}`}>
+                      <Clock className="w-3 h-3" />
+                      <span className="font-mono">{task.timeEstimate}m</span>
+                    </div>
+                  )}
+                  {task.category && (
                     <span 
-                      key={i} 
-                      className="text-muted-foreground"
-                      data-testid={`task-tag-${task.id}-${i}`}
+                      className="px-2 py-0.5 rounded-full bg-muted text-muted-foreground"
+                      data-testid={`task-category-${task.id}`}
                     >
-                      #{tag}
+                      {task.category}
                     </span>
-                  ))}
+                  )}
+                  {task.tags && task.tags.length > 0 && (
+                    <div className="flex gap-1">
+                      {task.tags.map((tag, i) => (
+                        <span 
+                          key={i} 
+                          className="text-muted-foreground"
+                          data-testid={`task-tag-${task.id}-${i}`}
+                        >
+                          #{tag}
+                        </span>
+                      ))}
+                    </div>
+                  )}
                 </div>
               )}
             </div>
           )}
         </div>
+        
+        {isHovered && onUpdate && (
+          <Button
+            size="icon"
+            variant="ghost"
+            className="h-7 w-7 opacity-0 group-hover:opacity-100 transition-opacity"
+            onClick={(e) => {
+              e.stopPropagation();
+              setShowEditDialog(true);
+            }}
+            data-testid={`button-edit-task-${task.id}`}
+          >
+            <MoreVertical className="w-4 h-4" />
+          </Button>
+        )}
       </div>
+
+      {onUpdate && (
+        <EditTaskDialog
+          task={task}
+          open={showEditDialog}
+          onOpenChange={setShowEditDialog}
+          onUpdate={onUpdate}
+          onDelete={onDelete}
+        />
+      )}
     </div>
   );
 }

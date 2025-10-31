@@ -28,6 +28,7 @@ interface MonthlyViewProps {
   onAddGoal: () => void;
   onTaskToggle?: (id: string, completed: boolean) => void;
   onTaskUpdate?: (id: string, updates: Partial<Task>) => void;
+  onTaskDelete?: (id: string) => void;
 }
 
 export function MonthlyView({ 
@@ -38,7 +39,8 @@ export function MonthlyView({
   onDayClick,
   onAddGoal,
   onTaskToggle,
-  onTaskUpdate
+  onTaskUpdate,
+  onTaskDelete
 }: MonthlyViewProps) {
   const monthStart = startOfMonth(currentDate);
   const monthEnd = endOfMonth(currentDate);
@@ -120,6 +122,7 @@ export function MonthlyView({
                 onDayClick={onDayClick}
                 onTaskToggle={onTaskToggle}
                 onTaskUpdate={onTaskUpdate}
+                onTaskDelete={onTaskDelete}
               />
             );
           })}
@@ -195,7 +198,8 @@ function MonthlyDayCell({
   isWeekend,
   onDayClick,
   onTaskToggle,
-  onTaskUpdate
+  onTaskUpdate,
+  onTaskDelete
 }: {
   day: Date;
   dateStr: string;
@@ -205,6 +209,7 @@ function MonthlyDayCell({
   onDayClick: (day: Date) => void;
   onTaskToggle?: (id: string, completed: boolean) => void;
   onTaskUpdate?: (id: string, updates: Partial<Task>) => void;
+  onTaskDelete?: (id: string) => void;
 }) {
   const [isExpanded, setIsExpanded] = useState(false);
   const { setNodeRef, isOver } = useDroppable({
@@ -286,6 +291,7 @@ function MonthlyDayCell({
                   variant="compact"
                   onToggle={onTaskToggle}
                   onUpdate={onTaskUpdate}
+                  onDelete={onTaskDelete}
                   draggable={true}
                 />
               ))}

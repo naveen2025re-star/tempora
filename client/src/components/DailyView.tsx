@@ -14,6 +14,7 @@ interface DailyViewProps {
   onDateChange: (date: Date) => void;
   onTaskToggle: (id: string, completed: boolean) => void;
   onTaskUpdate: (id: string, updates: Partial<Task>) => void;
+  onTaskDelete?: (id: string) => void;
   onAcceptSuggestion: (id: string) => void;
   onDismissSuggestion: (id: string) => void;
 }
@@ -25,6 +26,7 @@ export function DailyView({
   onDateChange,
   onTaskToggle,
   onTaskUpdate,
+  onTaskDelete,
   onAcceptSuggestion,
   onDismissSuggestion
 }: DailyViewProps) {
@@ -134,6 +136,7 @@ export function DailyView({
                       variant="spacious"
                       onToggle={onTaskToggle}
                       onUpdate={onTaskUpdate}
+                      onDelete={onTaskDelete}
                     />
                   ))}
                 </div>
@@ -151,6 +154,7 @@ export function DailyView({
                       variant="spacious"
                       onToggle={onTaskToggle}
                       onUpdate={onTaskUpdate}
+                      onDelete={onTaskDelete}
                     />
                   ))}
                 </div>
@@ -168,6 +172,7 @@ export function DailyView({
                       variant="spacious"
                       onToggle={onTaskToggle}
                       onUpdate={onTaskUpdate}
+                      onDelete={onTaskDelete}
                     />
                   ))}
                 </div>
@@ -185,6 +190,7 @@ export function DailyView({
                       variant="spacious"
                       onToggle={onTaskToggle}
                       onUpdate={onTaskUpdate}
+                      onDelete={onTaskDelete}
                     />
                   ))}
                 </div>

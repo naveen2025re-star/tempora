@@ -117,6 +117,24 @@ function PlannerApp() {
     },
   });
 
+  const deleteTaskMutation = useMutation({
+    mutationFn: api.deleteTask,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/tasks"] });
+      toast({
+        title: "Task deleted",
+        description: "The task has been removed.",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Failed to delete task. Please try again.",
+        variant: "destructive",
+      });
+    },
+  });
+
   const createGoalMutation = useMutation({
     mutationFn: api.createGoal,
     onMutate: async (newGoal) => {
@@ -243,6 +261,10 @@ function PlannerApp() {
 
   const handleTaskUpdate = (id: string, updates: Partial<Task>) => {
     updateTaskMutation.mutate({ id, updates });
+  };
+
+  const handleTaskDelete = (id: string) => {
+    deleteTaskMutation.mutate(id);
   };
 
   const handleDayClick = (date: Date) => {
@@ -389,6 +411,7 @@ function PlannerApp() {
               onAddGoal={handleAddGoal}
               onTaskToggle={handleTaskToggle}
               onTaskUpdate={handleTaskUpdate}
+              onTaskDelete={handleTaskDelete}
             />
           )}
 
@@ -400,6 +423,7 @@ function PlannerApp() {
               onDayClick={handleDayClick}
               onTaskToggle={handleTaskToggle}
               onTaskUpdate={handleTaskUpdate}
+              onTaskDelete={handleTaskDelete}
               onAddTask={handleAddTask}
             />
           )}
@@ -412,6 +436,7 @@ function PlannerApp() {
               onDateChange={setCurrentDate}
               onTaskToggle={handleTaskToggle}
               onTaskUpdate={handleTaskUpdate}
+              onTaskDelete={handleTaskDelete}
               onAcceptSuggestion={handleAcceptSuggestion}
               onDismissSuggestion={handleDismissSuggestion}
             />

@@ -22,6 +22,7 @@ interface WeeklyViewProps {
   onDayClick: (date: Date) => void;
   onTaskToggle: (id: string, completed: boolean) => void;
   onTaskUpdate: (id: string, updates: Partial<Task>) => void;
+  onTaskDelete?: (id: string) => void;
   onAddTask: (date: string) => void;
 }
 
@@ -32,6 +33,7 @@ export function WeeklyView({
   onDayClick,
   onTaskToggle,
   onTaskUpdate,
+  onTaskDelete,
   onAddTask
 }: WeeklyViewProps) {
   const weekStart = startOfWeek(currentDate);
@@ -109,6 +111,7 @@ export function WeeklyView({
                   onDayClick={onDayClick}
                   onTaskToggle={onTaskToggle}
                   onTaskUpdate={onTaskUpdate}
+                  onTaskDelete={onTaskDelete}
                   onAddTask={onAddTask}
                 />
               );
@@ -129,6 +132,7 @@ function DayColumn({
   onDayClick,
   onTaskToggle,
   onTaskUpdate,
+  onTaskDelete,
   onAddTask
 }: {
   date: string;
@@ -139,6 +143,7 @@ function DayColumn({
   onDayClick: (date: Date) => void;
   onTaskToggle: (id: string, completed: boolean) => void;
   onTaskUpdate: (id: string, updates: Partial<Task>) => void;
+  onTaskDelete?: (id: string) => void;
   onAddTask: (date: string) => void;
 }) {
   const { setNodeRef, isOver } = useDroppable({
@@ -185,6 +190,7 @@ function DayColumn({
             variant="comfortable"
             onToggle={onTaskToggle}
             onUpdate={onTaskUpdate}
+            onDelete={onTaskDelete}
           />
         ))}
 
