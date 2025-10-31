@@ -24,7 +24,6 @@ import {
   rectIntersection
 } from "@dnd-kit/core";
 import { Button } from "@/components/ui/button";
-import { LogOut } from "lucide-react";
 
 function PlannerApp() {
   const { toast } = useToast();
@@ -365,23 +364,13 @@ function PlannerApp() {
       onDragEnd={handleDragEnd}
     >
       <div className="min-h-screen bg-background text-foreground">
-        <div className="absolute top-4 right-4 z-50">
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={handleLogout}
-            data-testid="button-logout"
-          >
-            <LogOut className="w-4 h-4 mr-2" />
-            Logout
-          </Button>
-        </div>
-        
         <NavigationBar
           currentView={currentView}
           onViewChange={handleViewChange}
           onQuickAdd={handleQuickAdd}
           breadcrumbs={getBreadcrumbs()}
+          user={user}
+          onLogout={handleLogout}
         />
 
         <div

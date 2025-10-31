@@ -1,22 +1,34 @@
-import { type ViewType } from "@shared/schema";
+import { type ViewType, type User } from "@shared/schema";
 import { Button } from "@/components/ui/button";
-import { Calendar, CalendarDays, CalendarClock, Sun, Moon } from "lucide-react";
+import { Calendar, CalendarDays, CalendarClock, Sun, Moon, LogOut, User as UserIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { QuickAddInput } from "./QuickAddInput";
 import { useEffect, useState } from "react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 interface NavigationBarProps {
   currentView: ViewType;
   onViewChange: (view: ViewType) => void;
   onQuickAdd: (text: string) => void;
   breadcrumbs: string[];
+  user?: User | null;
+  onLogout?: () => void;
 }
 
 export function NavigationBar({ 
   currentView, 
   onViewChange, 
   onQuickAdd,
-  breadcrumbs 
+  breadcrumbs,
+  user,
+  onLogout
 }: NavigationBarProps) {
   const [isDark, setIsDark] = useState(false);
 
@@ -120,6 +132,41 @@ export function NavigationBar({
           >
             {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </Button>
+
+          {user && onLogout && (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="gap-2"
+                  data-testid="button-user-menu"
+                >
+                  <UserIcon className="w-4 h-4" />
+                  <span className="hidden sm:inline max-w-[120px] truncate">
+                    {user.name || user.email}
+                  </span>
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-56">
+                <DropdownMenuLabel>My Account</DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <div className="px-2 py-1.5 text-sm text-muted-foreground">
+                  <div className="font-medium text-foreground">{user.name || "User"}</div>
+                  <div className="text-xs truncate">{user.email}</div>
+                </div>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem 
+                  onClick={onLogout}
+                  data-testid="button-logout"
+                  className="text-destructive focus:text-destructive"
+                >
+                  <LogOut className="w-4 h-4 mr-2" />
+                  Logout
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
         </div>
       </div>
       

@@ -102,9 +102,15 @@ Return ONLY valid JSON in this format:
 
     const parsed = JSON.parse(response.choices[0]?.message?.content || "{}");
     
+    // Ensure content is not null or empty
+    if (!parsed.content || parsed.content.trim() === "") {
+      console.log("AI returned empty content, skipping suggestion creation");
+      return null;
+    }
+    
     return {
       type: parsed.type || "pattern_insight",
-      content: parsed.content || null,
+      content: parsed.content,
     };
   } catch (error) {
     console.error("Error generating suggestion:", error);

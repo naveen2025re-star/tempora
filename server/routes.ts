@@ -231,7 +231,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         currentDate,
       });
 
-      if (!suggestion) {
+      if (!suggestion || !suggestion.content) {
         res.status(204).send();
         return;
       }
