@@ -18,8 +18,8 @@ import {
 } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
 import { Trash2 } from "lucide-react";
+import { RichTextEditor } from "./RichTextEditor";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -115,13 +115,10 @@ export function EditTaskDialog({
             
             <div className="grid gap-2">
               <Label htmlFor="description">Description</Label>
-              <Textarea
-                id="description"
-                value={description}
-                onChange={(e) => setDescription(e.target.value)}
-                placeholder="Add details about this task..."
-                className="resize-none min-h-[80px]"
-                data-testid="input-edit-description"
+              <RichTextEditor
+                content={description}
+                onChange={setDescription}
+                placeholder="Add details, bullet points, lists..."
               />
             </div>
             
