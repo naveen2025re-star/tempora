@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
-import { apiRequest } from "@/lib/queryClient";
+import { apiRequest, queryClient } from "@/lib/queryClient";
 import type { InsertUser, LoginCredentials } from "@shared/schema";
 
 type AuthMode = "login" | "register";
@@ -31,7 +31,8 @@ export default function AuthPage() {
         title: "Welcome back!",
         description: "You've successfully logged in.",
       });
-      setLocation("/");
+      queryClient.clear();
+      window.location.href = "/";
     },
     onError: (error: any) => {
       toast({
@@ -54,7 +55,8 @@ export default function AuthPage() {
         title: "Account created!",
         description: "Welcome to Tempora.",
       });
-      setLocation("/");
+      queryClient.clear();
+      window.location.href = "/";
     },
     onError: (error: any) => {
       toast({
