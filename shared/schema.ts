@@ -3,8 +3,17 @@ import { pgTable, text, varchar, boolean, integer, timestamp } from "drizzle-orm
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
+export const users = pgTable("users", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  email: text("email").notNull().unique(),
+  passwordHash: text("password_hash").notNull(),
+  name: text("name"),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+});
+
 export const tasks = pgTable("tasks", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
   title: text("title").notNull(),
   description: text("description"),
   completed: boolean("completed").notNull().default(false),
@@ -18,6 +27,7 @@ export const tasks = pgTable("tasks", {
 
 export const goals = pgTable("goals", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
   title: text("title").notNull(),
   description: text("description"),
   month: text("month").notNull(),
@@ -28,6 +38,7 @@ export const goals = pgTable("goals", {
 
 export const aiSuggestions = pgTable("ai_suggestions", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
   type: text("type").notNull(),
   content: text("content").notNull(),
   viewContext: text("view_context").notNull(),
@@ -36,21 +47,40 @@ export const aiSuggestions = pgTable("ai_suggestions", {
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });
 
+export const insertUserSchema = createInsertSchema(users).omit({
+  id: true,
+  createdAt: true,
+  passwordHash: true,
+}).extend({
+  password: z.string().min(6, "Password must be at least 6 characters"),
+});
+
+export const loginSchema = z.object({
+  email: z.string().email("Invalid email address"),
+  password: z.string().min(1, "Password is required"),
+});
+
 export const insertTaskSchema = createInsertSchema(tasks).omit({
   id: true,
+  userId: true,
   createdAt: true,
 });
 
 export const insertGoalSchema = createInsertSchema(goals).omit({
   id: true,
+  userId: true,
   createdAt: true,
 });
 
 export const insertAISuggestionSchema = createInsertSchema(aiSuggestions).omit({
   id: true,
+  userId: true,
   createdAt: true,
 });
 
+export type User = typeof users.$inferSelect;
+export type InsertUser = z.infer<typeof insertUserSchema>;
+export type LoginCredentials = z.infer<typeof loginSchema>;
 export type Task = typeof tasks.$inferSelect;
 export type InsertTask = z.infer<typeof insertTaskSchema>;
 export type Goal = typeof goals.$inferSelect;

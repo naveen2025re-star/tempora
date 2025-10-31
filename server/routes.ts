@@ -4,20 +4,29 @@ import { storage } from "./storage";
 import { insertTaskSchema, insertGoalSchema, insertAISuggestionSchema } from "@shared/schema";
 import { parseNaturalLanguage, generateViewSuggestion, breakdownGoal } from "./ai";
 import { z } from "zod";
+import { requireAuth } from "./auth";
+import authRoutes from "./authRoutes";
+import type { User } from "@shared/schema";
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  app.get("/api/tasks", async (req, res) => {
+  // Auth routes (no auth required)
+  app.use(authRoutes);
+
+  // Protected routes (require authentication)
+  app.get("/api/tasks", requireAuth, async (req, res) => {
     try {
+      const userId = (req.user as User).id;
       const { startDate, endDate } = req.query;
       
       let tasks;
       if (startDate && endDate) {
         tasks = await storage.getTasksByDateRange(
+          userId,
           startDate as string,
           endDate as string
         );
       } else {
-        tasks = await storage.getTasks();
+        tasks = await storage.getTasks(userId);
       }
       
       res.json(tasks);
@@ -27,10 +36,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/tasks", async (req, res) => {
+  app.post("/api/tasks", requireAuth, async (req, res) => {
     try {
+      const userId = (req.user as User).id;
       const validatedData = insertTaskSchema.parse(req.body);
-      const task = await storage.createTask(validatedData);
+      const task = await storage.createTask(validatedData, userId);
       res.status(201).json(task);
     } catch (error) {
       if (error instanceof z.ZodError) {
@@ -42,12 +52,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.patch("/api/tasks/:id", async (req, res) => {
+  app.patch("/api/tasks/:id", requireAuth, async (req, res) => {
     try {
+      const userId = (req.user as User).id;
       const { id } = req.params;
       const updates = req.body;
       
-      const updatedTask = await storage.updateTask(id, updates);
+      const updatedTask = await storage.updateTask(id, userId, updates);
       if (!updatedTask) {
         res.status(404).json({ error: "Task not found" });
         return;
@@ -60,10 +71,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.delete("/api/tasks/:id", async (req, res) => {
+  app.delete("/api/tasks/:id", requireAuth, async (req, res) => {
     try {
+      const userId = (req.user as User).id;
       const { id } = req.params;
-      const deleted = await storage.deleteTask(id);
+      const deleted = await storage.deleteTask(id, userId);
       
       if (!deleted) {
         res.status(404).json({ error: "Task not found" });
@@ -77,7 +89,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/tasks/parse", async (req, res) => {
+  app.post("/api/tasks/parse", requireAuth, async (req, res) => {
     try {
       const { input, viewContext, currentDate } = req.body;
       
@@ -94,15 +106,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/goals", async (req, res) => {
+  app.get("/api/goals", requireAuth, async (req, res) => {
     try {
+      const userId = (req.user as User).id;
       const { month } = req.query;
       
       let goals;
       if (month) {
-        goals = await storage.getGoalsByMonth(month as string);
+        goals = await storage.getGoalsByMonth(userId, month as string);
       } else {
-        goals = await storage.getGoals();
+        goals = await storage.getGoals(userId);
       }
       
       res.json(goals);
@@ -112,10 +125,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/goals", async (req, res) => {
+  app.post("/api/goals", requireAuth, async (req, res) => {
     try {
+      const userId = (req.user as User).id;
       const validatedData = insertGoalSchema.parse(req.body);
-      const goal = await storage.createGoal(validatedData);
+      const goal = await storage.createGoal(validatedData, userId);
       res.status(201).json(goal);
     } catch (error) {
       if (error instanceof z.ZodError) {
@@ -127,12 +141,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.patch("/api/goals/:id", async (req, res) => {
+  app.patch("/api/goals/:id", requireAuth, async (req, res) => {
     try {
+      const userId = (req.user as User).id;
       const { id } = req.params;
       const updates = req.body;
       
-      const updatedGoal = await storage.updateGoal(id, updates);
+      const updatedGoal = await storage.updateGoal(id, userId, updates);
       if (!updatedGoal) {
         res.status(404).json({ error: "Goal not found" });
         return;
@@ -145,10 +160,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.delete("/api/goals/:id", async (req, res) => {
+  app.delete("/api/goals/:id", requireAuth, async (req, res) => {
     try {
+      const userId = (req.user as User).id;
       const { id } = req.params;
-      const deleted = await storage.deleteGoal(id);
+      const deleted = await storage.deleteGoal(id, userId);
       
       if (!deleted) {
         res.status(404).json({ error: "Goal not found" });
@@ -162,7 +178,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/goals/breakdown", async (req, res) => {
+  app.post("/api/goals/breakdown", requireAuth, async (req, res) => {
     try {
       const { goalTitle, targetDate } = req.body;
       
@@ -179,15 +195,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/suggestions", async (req, res) => {
+  app.get("/api/suggestions", requireAuth, async (req, res) => {
     try {
+      const userId = (req.user as User).id;
       const { viewContext } = req.query;
       
       let suggestions;
       if (viewContext) {
-        suggestions = await storage.getSuggestionsByView(viewContext as string);
+        suggestions = await storage.getSuggestionsByView(userId, viewContext as string);
       } else {
-        suggestions = await storage.getSuggestions();
+        suggestions = await storage.getSuggestions(userId);
       }
       
       res.json(suggestions);
@@ -197,8 +214,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/suggestions/generate", async (req, res) => {
+  app.post("/api/suggestions/generate", requireAuth, async (req, res) => {
     try {
+      const userId = (req.user as User).id;
       const { viewContext, currentDate } = req.body;
       
       if (!viewContext || !currentDate) {
@@ -206,7 +224,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return;
       }
 
-      const tasks = await storage.getTasks();
+      const tasks = await storage.getTasks(userId);
       const suggestion = await generateViewSuggestion({
         viewContext,
         tasks,
@@ -224,7 +242,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         viewContext,
         metadata: null,
         accepted: null,
-      });
+      }, userId);
 
       res.status(201).json(created);
     } catch (error) {
@@ -233,12 +251,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.patch("/api/suggestions/:id", async (req, res) => {
+  app.patch("/api/suggestions/:id", requireAuth, async (req, res) => {
     try {
+      const userId = (req.user as User).id;
       const { id } = req.params;
       const updates = req.body;
       
-      const updatedSuggestion = await storage.updateSuggestion(id, updates);
+      const updatedSuggestion = await storage.updateSuggestion(id, userId, updates);
       if (!updatedSuggestion) {
         res.status(404).json({ error: "Suggestion not found" });
         return;
@@ -251,10 +270,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.delete("/api/suggestions/:id", async (req, res) => {
+  app.delete("/api/suggestions/:id", requireAuth, async (req, res) => {
     try {
+      const userId = (req.user as User).id;
       const { id } = req.params;
-      const deleted = await storage.deleteSuggestion(id);
+      const deleted = await storage.deleteSuggestion(id, userId);
       
       if (!deleted) {
         res.status(404).json({ error: "Suggestion not found" });

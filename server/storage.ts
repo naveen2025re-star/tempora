@@ -1,153 +1,187 @@
-import { type Task, type InsertTask, type Goal, type InsertGoal, type AISuggestion, type InsertAISuggestion } from "@shared/schema";
-import { randomUUID } from "crypto";
+import { type Task, type InsertTask, type Goal, type InsertGoal, type AISuggestion, type InsertAISuggestion, type User, type InsertUser, users, tasks, goals, aiSuggestions } from "@shared/schema";
+import { db } from "./db";
+import { eq, and, gte, lte } from "drizzle-orm";
+import bcrypt from "bcryptjs";
 
 export interface IStorage {
-  getTasks(): Promise<Task[]>;
-  getTaskById(id: string): Promise<Task | undefined>;
-  getTasksByDateRange(startDate: string, endDate: string): Promise<Task[]>;
-  createTask(task: InsertTask): Promise<Task>;
-  updateTask(id: string, updates: Partial<Task>): Promise<Task | undefined>;
-  deleteTask(id: string): Promise<boolean>;
+  // User methods
+  getUserByEmail(email: string): Promise<User | undefined>;
+  getUserById(id: string): Promise<User | undefined>;
+  createUser(user: InsertUser): Promise<User>;
 
-  getGoals(): Promise<Goal[]>;
-  getGoalById(id: string): Promise<Goal | undefined>;
-  getGoalsByMonth(month: string): Promise<Goal[]>;
-  createGoal(goal: InsertGoal): Promise<Goal>;
-  updateGoal(id: string, updates: Partial<Goal>): Promise<Goal | undefined>;
-  deleteGoal(id: string): Promise<boolean>;
+  // Task methods
+  getTasks(userId: string): Promise<Task[]>;
+  getTaskById(id: string, userId: string): Promise<Task | undefined>;
+  getTasksByDateRange(userId: string, startDate: string, endDate: string): Promise<Task[]>;
+  createTask(task: InsertTask, userId: string): Promise<Task>;
+  updateTask(id: string, userId: string, updates: Partial<Task>): Promise<Task | undefined>;
+  deleteTask(id: string, userId: string): Promise<boolean>;
 
-  getSuggestions(): Promise<AISuggestion[]>;
-  getSuggestionById(id: string): Promise<AISuggestion | undefined>;
-  getSuggestionsByView(viewContext: string): Promise<AISuggestion[]>;
-  createSuggestion(suggestion: InsertAISuggestion): Promise<AISuggestion>;
-  updateSuggestion(id: string, updates: Partial<AISuggestion>): Promise<AISuggestion | undefined>;
-  deleteSuggestion(id: string): Promise<boolean>;
+  // Goal methods
+  getGoals(userId: string): Promise<Goal[]>;
+  getGoalById(id: string, userId: string): Promise<Goal | undefined>;
+  getGoalsByMonth(userId: string, month: string): Promise<Goal[]>;
+  createGoal(goal: InsertGoal, userId: string): Promise<Goal>;
+  updateGoal(id: string, userId: string, updates: Partial<Goal>): Promise<Goal | undefined>;
+  deleteGoal(id: string, userId: string): Promise<boolean>;
+
+  // Suggestion methods
+  getSuggestions(userId: string): Promise<AISuggestion[]>;
+  getSuggestionById(id: string, userId: string): Promise<AISuggestion | undefined>;
+  getSuggestionsByView(userId: string, viewContext: string): Promise<AISuggestion[]>;
+  createSuggestion(suggestion: InsertAISuggestion, userId: string): Promise<AISuggestion>;
+  updateSuggestion(id: string, userId: string, updates: Partial<AISuggestion>): Promise<AISuggestion | undefined>;
+  deleteSuggestion(id: string, userId: string): Promise<boolean>;
 }
 
-export class MemStorage implements IStorage {
-  private tasks: Map<string, Task>;
-  private goals: Map<string, Goal>;
-  private suggestions: Map<string, AISuggestion>;
-
-  constructor() {
-    this.tasks = new Map();
-    this.goals = new Map();
-    this.suggestions = new Map();
+export class DbStorage implements IStorage {
+  // User methods
+  async getUserByEmail(email: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.email, email));
+    return user;
   }
 
-  async getTasks(): Promise<Task[]> {
-    return Array.from(this.tasks.values());
+  async getUserById(id: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.id, id));
+    return user;
   }
 
-  async getTaskById(id: string): Promise<Task | undefined> {
-    return this.tasks.get(id);
+  async createUser(insertUser: InsertUser): Promise<User> {
+    const passwordHash = await bcrypt.hash(insertUser.password, 10);
+    const [user] = await db.insert(users).values({
+      email: insertUser.email,
+      passwordHash,
+      name: insertUser.name,
+    }).returning();
+    return user;
   }
 
-  async getTasksByDateRange(startDate: string, endDate: string): Promise<Task[]> {
-    return Array.from(this.tasks.values()).filter(
-      (task) => task.date >= startDate && task.date <= endDate
+  // Task methods
+  async getTasks(userId: string): Promise<Task[]> {
+    return await db.select().from(tasks).where(eq(tasks.userId, userId));
+  }
+
+  async getTaskById(id: string, userId: string): Promise<Task | undefined> {
+    const [task] = await db.select().from(tasks).where(
+      and(eq(tasks.id, id), eq(tasks.userId, userId))
     );
-  }
-
-  async createTask(insertTask: InsertTask): Promise<Task> {
-    const id = randomUUID();
-    const task: Task = { 
-      ...insertTask, 
-      id,
-      createdAt: new Date()
-    };
-    this.tasks.set(id, task);
     return task;
   }
 
-  async updateTask(id: string, updates: Partial<Task>): Promise<Task | undefined> {
-    const task = this.tasks.get(id);
-    if (!task) return undefined;
-    
-    const updatedTask = { ...task, ...updates };
-    this.tasks.set(id, updatedTask);
-    return updatedTask;
-  }
-
-  async deleteTask(id: string): Promise<boolean> {
-    return this.tasks.delete(id);
-  }
-
-  async getGoals(): Promise<Goal[]> {
-    return Array.from(this.goals.values());
-  }
-
-  async getGoalById(id: string): Promise<Goal | undefined> {
-    return this.goals.get(id);
-  }
-
-  async getGoalsByMonth(month: string): Promise<Goal[]> {
-    return Array.from(this.goals.values()).filter(
-      (goal) => goal.month === month
+  async getTasksByDateRange(userId: string, startDate: string, endDate: string): Promise<Task[]> {
+    return await db.select().from(tasks).where(
+      and(
+        eq(tasks.userId, userId),
+        gte(tasks.date, startDate),
+        lte(tasks.date, endDate)
+      )
     );
   }
 
-  async createGoal(insertGoal: InsertGoal): Promise<Goal> {
-    const id = randomUUID();
-    const goal: Goal = { 
-      ...insertGoal, 
-      id,
-      createdAt: new Date()
-    };
-    this.goals.set(id, goal);
+  async createTask(insertTask: InsertTask, userId: string): Promise<Task> {
+    const [task] = await db.insert(tasks).values({
+      ...insertTask,
+      userId,
+    }).returning();
+    return task;
+  }
+
+  async updateTask(id: string, userId: string, updates: Partial<Task>): Promise<Task | undefined> {
+    const [task] = await db.update(tasks)
+      .set(updates)
+      .where(and(eq(tasks.id, id), eq(tasks.userId, userId)))
+      .returning();
+    return task;
+  }
+
+  async deleteTask(id: string, userId: string): Promise<boolean> {
+    const result = await db.delete(tasks)
+      .where(and(eq(tasks.id, id), eq(tasks.userId, userId)))
+      .returning();
+    return result.length > 0;
+  }
+
+  // Goal methods
+  async getGoals(userId: string): Promise<Goal[]> {
+    return await db.select().from(goals).where(eq(goals.userId, userId));
+  }
+
+  async getGoalById(id: string, userId: string): Promise<Goal | undefined> {
+    const [goal] = await db.select().from(goals).where(
+      and(eq(goals.id, id), eq(goals.userId, userId))
+    );
     return goal;
   }
 
-  async updateGoal(id: string, updates: Partial<Goal>): Promise<Goal | undefined> {
-    const goal = this.goals.get(id);
-    if (!goal) return undefined;
-    
-    const updatedGoal = { ...goal, ...updates };
-    this.goals.set(id, updatedGoal);
-    return updatedGoal;
-  }
-
-  async deleteGoal(id: string): Promise<boolean> {
-    return this.goals.delete(id);
-  }
-
-  async getSuggestions(): Promise<AISuggestion[]> {
-    return Array.from(this.suggestions.values());
-  }
-
-  async getSuggestionById(id: string): Promise<AISuggestion | undefined> {
-    return this.suggestions.get(id);
-  }
-
-  async getSuggestionsByView(viewContext: string): Promise<AISuggestion[]> {
-    return Array.from(this.suggestions.values()).filter(
-      (suggestion) => suggestion.viewContext === viewContext
+  async getGoalsByMonth(userId: string, month: string): Promise<Goal[]> {
+    return await db.select().from(goals).where(
+      and(eq(goals.userId, userId), eq(goals.month, month))
     );
   }
 
-  async createSuggestion(insertSuggestion: InsertAISuggestion): Promise<AISuggestion> {
-    const id = randomUUID();
-    const suggestion: AISuggestion = { 
-      ...insertSuggestion, 
-      id,
-      createdAt: new Date()
-    };
-    this.suggestions.set(id, suggestion);
+  async createGoal(insertGoal: InsertGoal, userId: string): Promise<Goal> {
+    const [goal] = await db.insert(goals).values({
+      ...insertGoal,
+      userId,
+    }).returning();
+    return goal;
+  }
+
+  async updateGoal(id: string, userId: string, updates: Partial<Goal>): Promise<Goal | undefined> {
+    const [goal] = await db.update(goals)
+      .set(updates)
+      .where(and(eq(goals.id, id), eq(goals.userId, userId)))
+      .returning();
+    return goal;
+  }
+
+  async deleteGoal(id: string, userId: string): Promise<boolean> {
+    const result = await db.delete(goals)
+      .where(and(eq(goals.id, id), eq(goals.userId, userId)))
+      .returning();
+    return result.length > 0;
+  }
+
+  // Suggestion methods
+  async getSuggestions(userId: string): Promise<AISuggestion[]> {
+    return await db.select().from(aiSuggestions).where(eq(aiSuggestions.userId, userId));
+  }
+
+  async getSuggestionById(id: string, userId: string): Promise<AISuggestion | undefined> {
+    const [suggestion] = await db.select().from(aiSuggestions).where(
+      and(eq(aiSuggestions.id, id), eq(aiSuggestions.userId, userId))
+    );
     return suggestion;
   }
 
-  async updateSuggestion(id: string, updates: Partial<AISuggestion>): Promise<AISuggestion | undefined> {
-    const suggestion = this.suggestions.get(id);
-    if (!suggestion) return undefined;
-    
-    const updatedSuggestion = { ...suggestion, ...updates };
-    this.suggestions.set(id, updatedSuggestion);
-    return updatedSuggestion;
+  async getSuggestionsByView(userId: string, viewContext: string): Promise<AISuggestion[]> {
+    return await db.select().from(aiSuggestions).where(
+      and(eq(aiSuggestions.userId, userId), eq(aiSuggestions.viewContext, viewContext))
+    );
   }
 
-  async deleteSuggestion(id: string): Promise<boolean> {
-    return this.suggestions.delete(id);
+  async createSuggestion(insertSuggestion: InsertAISuggestion, userId: string): Promise<AISuggestion> {
+    const [suggestion] = await db.insert(aiSuggestions).values({
+      ...insertSuggestion,
+      userId,
+    }).returning();
+    return suggestion;
+  }
+
+  async updateSuggestion(id: string, userId: string, updates: Partial<AISuggestion>): Promise<AISuggestion | undefined> {
+    const [suggestion] = await db.update(aiSuggestions)
+      .set(updates)
+      .where(and(eq(aiSuggestions.id, id), eq(aiSuggestions.userId, userId)))
+      .returning();
+    return suggestion;
+  }
+
+  async deleteSuggestion(id: string, userId: string): Promise<boolean> {
+    const result = await db.delete(aiSuggestions)
+      .where(and(eq(aiSuggestions.id, id), eq(aiSuggestions.userId, userId)))
+      .returning();
+    return result.length > 0;
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DbStorage();
