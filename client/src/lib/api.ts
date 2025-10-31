@@ -2,17 +2,23 @@ import type { Task, Goal, AISuggestion, InsertTask, InsertGoal, ViewType } from 
 import { apiRequest } from "./queryClient";
 
 export async function createTask(task: InsertTask): Promise<Task> {
-  const res = await apiRequest("POST", "/api/tasks", task);
-  return res.json();
+  return await apiRequest("/api/tasks", {
+    method: "POST",
+    body: JSON.stringify(task),
+  });
 }
 
 export async function updateTask(id: string, updates: Partial<Task>): Promise<Task> {
-  const res = await apiRequest("PATCH", `/api/tasks/${id}`, updates);
-  return res.json();
+  return await apiRequest(`/api/tasks/${id}`, {
+    method: "PATCH",
+    body: JSON.stringify(updates),
+  });
 }
 
 export async function deleteTask(id: string): Promise<void> {
-  await apiRequest("DELETE", `/api/tasks/${id}`);
+  await apiRequest(`/api/tasks/${id}`, {
+    method: "DELETE",
+  });
 }
 
 export async function parseTaskInput(input: string, viewContext: ViewType, currentDate: string): Promise<{
@@ -22,36 +28,48 @@ export async function parseTaskInput(input: string, viewContext: ViewType, curre
   category?: string;
   timeEstimate?: number;
 }> {
-  const res = await apiRequest("POST", "/api/tasks/parse", { input, viewContext, currentDate });
-  return res.json();
+  return await apiRequest("/api/tasks/parse", {
+    method: "POST",
+    body: JSON.stringify({ input, viewContext, currentDate }),
+  });
 }
 
 export async function createGoal(goal: InsertGoal): Promise<Goal> {
-  const res = await apiRequest("POST", "/api/goals", goal);
-  return res.json();
+  return await apiRequest("/api/goals", {
+    method: "POST",
+    body: JSON.stringify(goal),
+  });
 }
 
 export async function updateGoal(id: string, updates: Partial<Goal>): Promise<Goal> {
-  const res = await apiRequest("PATCH", `/api/goals/${id}`, updates);
-  return res.json();
+  return await apiRequest(`/api/goals/${id}`, {
+    method: "PATCH",
+    body: JSON.stringify(updates),
+  });
 }
 
 export async function deleteGoal(id: string): Promise<void> {
-  await apiRequest("DELETE", `/api/goals/${id}`);
+  await apiRequest(`/api/goals/${id}`, {
+    method: "DELETE",
+  });
 }
 
 export async function breakdownGoal(goalTitle: string, targetDate?: string): Promise<{
   weeklyMilestones: string[];
   dailyTasks: string[];
 }> {
-  const res = await apiRequest("POST", "/api/goals/breakdown", { goalTitle, targetDate });
-  return res.json();
+  return await apiRequest("/api/goals/breakdown", {
+    method: "POST",
+    body: JSON.stringify({ goalTitle, targetDate }),
+  });
 }
 
 export async function generateSuggestion(viewContext: ViewType, currentDate: string): Promise<AISuggestion | null> {
   try {
-    const res = await apiRequest("POST", "/api/suggestions/generate", { viewContext, currentDate });
-    return res.json();
+    return await apiRequest("/api/suggestions/generate", {
+      method: "POST",
+      body: JSON.stringify({ viewContext, currentDate }),
+    });
   } catch (error) {
     console.error("Error generating suggestion:", error);
     return null;
@@ -59,10 +77,14 @@ export async function generateSuggestion(viewContext: ViewType, currentDate: str
 }
 
 export async function updateSuggestion(id: string, updates: Partial<AISuggestion>): Promise<AISuggestion> {
-  const res = await apiRequest("PATCH", `/api/suggestions/${id}`, updates);
-  return res.json();
+  return await apiRequest(`/api/suggestions/${id}`, {
+    method: "PATCH",
+    body: JSON.stringify(updates),
+  });
 }
 
 export async function deleteSuggestion(id: string): Promise<void> {
-  await apiRequest("DELETE", `/api/suggestions/${id}`);
+  await apiRequest(`/api/suggestions/${id}`, {
+    method: "DELETE",
+  });
 }
