@@ -22,7 +22,6 @@ export const tasks = pgTable("tasks", {
   category: text("category"),
   timeEstimate: integer("time_estimate"),
   tags: text("tags").array(),
-  points: integer("points"),
   color: text("color"),
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });

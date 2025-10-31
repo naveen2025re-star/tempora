@@ -53,7 +53,6 @@ export function EditTaskDialog({
   const [category, setCategory] = useState(task.category || "");
   const [timeEstimate, setTimeEstimate] = useState(task.timeEstimate?.toString() || "");
   const [tags, setTags] = useState(task.tags?.join(", ") || "");
-  const [points, setPoints] = useState(task.points?.toString() || "");
   const [color, setColor] = useState(task.color || "");
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
 
@@ -76,7 +75,6 @@ export function EditTaskDialog({
       category: category.trim() || null,
       timeEstimate: timeEstimate ? parseInt(timeEstimate) : null,
       tags: tags.trim() ? tags.split(",").map(t => t.trim()).filter(Boolean) : null,
-      points: points ? parseInt(points) : null,
       color: color || null,
     };
     
@@ -159,32 +157,17 @@ export function EditTaskDialog({
               </div>
             </div>
             
-            <div className="grid grid-cols-2 gap-4">
-              <div className="grid gap-2">
-                <Label htmlFor="timeEstimate">Time Estimate (minutes)</Label>
-                <Input
-                  id="timeEstimate"
-                  type="number"
-                  value={timeEstimate}
-                  onChange={(e) => setTimeEstimate(e.target.value)}
-                  placeholder="e.g., 30"
-                  min="0"
-                  data-testid="input-edit-time-estimate"
-                />
-              </div>
-              
-              <div className="grid gap-2">
-                <Label htmlFor="points">Points</Label>
-                <Input
-                  id="points"
-                  type="number"
-                  value={points}
-                  onChange={(e) => setPoints(e.target.value)}
-                  placeholder="e.g., 5"
-                  min="0"
-                  data-testid="input-edit-points"
-                />
-              </div>
+            <div className="grid gap-2">
+              <Label htmlFor="timeEstimate">Time Estimate (minutes)</Label>
+              <Input
+                id="timeEstimate"
+                type="number"
+                value={timeEstimate}
+                onChange={(e) => setTimeEstimate(e.target.value)}
+                placeholder="e.g., 30"
+                min="0"
+                data-testid="input-edit-time-estimate"
+              />
             </div>
             
             <div className="grid gap-2">
