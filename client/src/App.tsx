@@ -196,17 +196,6 @@ function PlannerApp() {
     },
   });
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      generateSuggestionMutation.mutate({
-        viewContext: currentView,
-        currentDate: format(currentDate, "yyyy-MM-dd"),
-      });
-    }, 1000);
-    
-    return () => clearTimeout(timer);
-  }, [currentView, currentDate]);
-
   const getBreadcrumbs = (): string[] => {
     const monthName = format(currentDate, "MMMM");
     const weekNum = Math.ceil(currentDate.getDate() / 7);
