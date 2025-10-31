@@ -129,11 +129,13 @@ export function RichTextEditor({
           label="Redo"
         />
       </div>
-      <EditorContent 
-        editor={editor} 
-        placeholder={placeholder}
-        data-testid="editor-content"
-      />
+      <div className="max-h-[200px] overflow-y-auto">
+        <EditorContent 
+          editor={editor} 
+          placeholder={placeholder}
+          data-testid="editor-content"
+        />
+      </div>
     </div>
   );
 }
