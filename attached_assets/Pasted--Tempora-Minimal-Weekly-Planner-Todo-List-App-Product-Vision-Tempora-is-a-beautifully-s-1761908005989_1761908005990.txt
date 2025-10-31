@@ -1,0 +1,509 @@
+# Tempora: Minimal Weekly Planner & Todo List App
+
+## Product Vision
+
+Tempora is a beautifully simple planner that combines the intuitive feel of pen and paper with the intelligence of modern AI. It adapts to how you think—zooming from the big picture of your month, to the flow of your week, to the focus of today. It strips away the complexity of traditional productivity apps while adding smart capabilities exactly where you need them.
+
+## Core Philosophy
+
+**Simplicity First**: No overwhelming features, no steep learning curve. Open Tempora and start planning—that's it.
+
+**Three Natural Horizons**: Just like planning with pen and paper, Tempora gives you three perspectives:
+- **Monthly**: The big picture for goals and important dates
+- **Weekly**: The sweet spot for actionable planning
+- **Daily**: Today's focused execution mode
+
+**Seamless Transitions**: Switch between views effortlessly. The AI ensures context flows naturally—monthly goals inform weekly tasks, weekly plans populate daily focus.
+
+**Natural Interaction**: The interface feels like writing in your favorite notebook, not operating a complex system.
+
+## Key Features
+
+### 1. Three-Tier Planning System
+
+**Monthly View: The Big Picture**
+- Calendar-style month grid showing all 28-31 days
+- High-level goals and milestones displayed prominently
+- Important dates, deadlines, and events at a glance
+- Color-coded categories (work projects, personal goals, events)
+- AI surfaces patterns: "You have 5 client meetings week of the 15th"
+- Drag goals/events directly onto specific days or weeks
+- Mini week previews on hover
+- Quick notes section for monthly themes or focus areas
+
+**Weekly View: The Planning Sweet Spot**
+- Clean, distraction-free 7-day grid layout (the default view)
+- Tasks organized by day with drag-and-drop flexibility
+- Time blocks optional (show when needed, hide for simplicity)
+- Week number and date range clearly displayed
+- Monthly goals automatically broken into weekly milestones
+- Overflow handling: Uncompleted tasks gracefully roll forward
+- AI suggests: "This week looks light—good time for that project?"
+- Quick-add bar always accessible at top
+
+**Daily View: Today's Focus**
+- Single-column, distraction-free list of today's tasks
+- Prioritized automatically based on deadlines and your patterns
+- Time-blocked schedule view (optional toggle)
+- Morning overview: "You have 3 meetings and 5 tasks today"
+- Focus mode: Hide everything except your top 3 priorities
+- Evening reflection prompt: "How did today go?" (optional)
+- Tomorrow preview in sidebar
+- Pomodoro timer integration (subtle, not required)
+
+### 2. Seamless View Transitions
+
+**Intelligent Context Switching**
+- Smooth zoom in/out animation between views
+- Click any day in monthly → jump to weekly view of that week
+- Click any day in weekly → focus on daily view
+- Breadcrumb navigation: Month > Week 3 > Tuesday
+- Keyboard shortcuts: M (monthly), W (weekly), D (daily), T (today)
+- Views remember your scroll position and selections
+
+**Unified Task Flow**
+- Create a task once, it appears in all relevant views
+- Monthly goal → automatically suggests weekly breakdown → populates daily tasks
+- Complete a daily task → progress updates in weekly and monthly views
+- Drag a task in monthly view → AI asks: "Which day this week?"
+
+### 3. Intelligent Todo Management
+- Quick capture: Type and press enter—tasks land in the right place
+- Smart parsing: "Meeting with Sarah tomorrow at 3pm" automatically schedules it
+- Context-aware placement: In daily view? Task added to today. In monthly? Pick the day.
+- Recurring tasks without configuration headaches
+- Priority indicators that don't scream at you
+- Task duration estimates (AI learns from your patterns)
+- Dependencies: "Can't start this until that's done" (simple, not project management)
+
+### 4. Built-in AI Assistant
+The AI is helpful but invisible until needed, working across all three views:
+
+**Smart Suggestions (View-Aware)**
+
+*Monthly View:*
+- "Based on past months, you typically get busy mid-month. Block focus time?"
+- "You have 3 project deadlines in week 3. Want to distribute prep work?"
+- Identify monthly patterns: "Last 3 months you scheduled too much. This month looks better!"
+- Suggest monthly themes based on your goals
+
+*Weekly View:*
+- "Looks like you have 3 hours of meetings Tuesday. Want me to block focus time?"
+- "This weekly goal needs 8 hours. Shall I break it into daily tasks?"
+- Auto-categorize tasks by context (work, personal, errands)
+- Suggest realistic time allocations based on task descriptions
+- "You usually exercise Monday/Wednesday. Add it this week?"
+
+*Daily View:*
+- "Good morning! Your most important task today is the proposal. Tackle it first?"
+- "You have back-to-back meetings after 2pm. Grab lunch before then?"
+- Smart reordering: "This task depends on Sarah's input. Move it to tomorrow?"
+- Energy-based suggestions: "These 3 tasks are quick wins. Clear them first?"
+
+**Cross-View Intelligence**
+- Monthly goal tracking: "You're 60% done with 'Launch Website' for March. On track!"
+- Automatic breakdown: Set a monthly goal → AI suggests weekly milestones → generates daily tasks
+- Roll-up insights: Daily tasks complete → weekly progress updates → monthly achievement tracking
+- Timeline optimization: "Moving this monthly deadline back 5 days would ease week 3"
+
+**Natural Language Processing**
+- Add tasks by typing naturally: "Schedule dentist appointment next Wednesday"
+- Smart date parsing across all views: "End of month" "Next Tuesday" "First week of April"
+- Bulk task creation: Paste a meeting agenda, get structured tasks
+- Voice input that understands context and view
+- View-specific interpretation: "Tomorrow" in monthly view = tomorrow; in weekly = next occurrence
+
+**Intelligent Automation**
+- Break down large tasks: "Launch marketing campaign" → monthly milestones → weekly tasks → daily actions
+- Template generation: "Monthly review" → AI creates your personal checklist
+- Smart reminders based on task importance, view, and your patterns
+- Context switching: "Show me what I need before tomorrow's client meeting"
+- Auto-reschedule: Didn't finish today? AI suggests the best day this week or month
+
+**Multi-Timeframe Insights**
+
+*Daily Review:*
+- Quick evening summary: "5 of 7 tasks done today. Nice work!"
+- Tomorrow preview with prep suggestions
+
+*Weekly Review:*
+- Sunday night overview: "This week you completed 23 tasks, your best yet"
+- Pattern recognition: "You're most productive Tuesday-Thursday"
+- Next week prep: "Week ahead is busy. Want to defer anything?"
+
+*Monthly Review:*
+- End-of-month achievements: "You hit 80% of your monthly goals"
+- Visual progress on key objectives
+- Insights without judgment: "You scheduled fewer meetings this month—felt better?"
+- Next month suggestions: "April priorities based on March patterns?"
+
+**Gentle Nudges**
+- "You scheduled 8 hours of meetings tomorrow. Sure about that?"
+- "This monthly goal hasn't been touched in 2 weeks. Still relevant?"
+- "You've been grinding all week. Schedule a break day?"
+- Productivity patterns without judgment or gamification
+
+### 5. Notion-Inspired Design Language
+
+**Visual Aesthetics**
+- Generous whitespace and breathing room (more in daily view, efficient in monthly)
+- Clean typography with excellent readability
+- Subtle borders and dividers, never harsh lines
+- Muted, sophisticated color palette
+- Dark mode that's easy on the eyes across all views
+- Consistent design language that adapts to each view's needs
+
+**View-Specific Design**
+
+*Monthly View:*
+- Calendar grid with subtle day cells
+- Important items highlighted with gentle color accents
+- Hover reveals mini-preview of that day's tasks
+- Month header with clear navigation
+- Compact but readable (fits entire month without scrolling)
+
+*Weekly View:*
+- Balanced 7-column grid (optimal information density)
+- Each day column shows 5-10 tasks comfortably
+- Today's column subtly highlighted
+- Weekend columns optionally collapsed or styled differently
+- Horizontal time guides (optional) for time-blocking
+
+*Daily View:*
+- Spacious single column, generous line height
+- Breathing room between tasks for focus
+- Current task can expand to show notes/details
+- Optional timeline view on the side
+- Minimal UI chrome—content is the focus
+
+**Interaction Design**
+- Hover states that feel responsive across all views
+- Smooth transitions between monthly → weekly → daily
+- Zoom animation that maintains spatial context
+- Contextual menus that appear exactly when needed
+- Keyboard shortcuts for power users (but never required)
+- Drag and drop across all views (drag from monthly to weekly to daily)
+
+**Modular Structure**
+- Blocks-based task creation (add notes, attachments, subtasks inline)
+- Flexible task properties (tags, time estimates, energy levels)
+- Collapsible sections for focus in each view
+- Database-style filtering without database complexity
+- View-specific filters: Monthly (by category), Weekly (by day), Daily (by priority)
+
+## User Experience Flow
+
+### First Time Use
+1. Open app → see current week (the default, balanced view)
+2. Inline prompt: "What's on your mind this week?"
+3. Type a few tasks → AI suggests optimal placement
+4. Discover views: Smooth tutorial shows monthly, weekly, daily zoom levels
+5. Begin using immediately, discover features gradually
+
+### Daily Ritual (2-3 minutes)
+1. Open Tempora → automatically shows today (daily view)
+2. Morning AI brief: "3 meetings, 5 tasks. Start with proposal draft?"
+3. Review tasks, check off quick wins
+4. Add new items as they come up throughout the day
+5. Evening: Check off completed tasks with satisfying feedback
+6. Quick glance at tomorrow's preview
+7. Optional: "How did today go?" reflection (AI learns from this)
+
+### Weekly Planning (5-10 minutes)
+1. Sunday/Monday morning → switch to weekly view
+2. AI pre-populates recurring commitments
+3. Review last week: "You completed 23 of 28 tasks—solid week!"
+4. Brain dump this week's priorities in quick-add bar
+5. AI suggests realistic daily distribution
+6. Adjust with simple drag-and-drop between days
+7. Check monthly view to ensure alignment with bigger goals
+8. Week is planned and ready
+
+### Monthly Planning (15-20 minutes)
+1. Last day of previous month or first day of new month
+2. Open monthly view → see entire month laid out
+3. AI shows last month's review: achievements, patterns, insights
+4. Add important dates, deadlines, and events to calendar
+5. Set 3-5 monthly goals or focus areas
+6. AI asks: "Want me to break these into weekly milestones?"
+7. Review overall balance: work, personal, rest
+8. Zoom into first week for detailed planning
+9. Month is structured with flexibility
+
+### Seamless View Switching (happens naturally)
+1. In monthly view, see interesting week → click → zoom to weekly
+2. In weekly view, planning today → press 'D' → focus on daily
+3. In daily view, need context → press 'W' → zoom out to week
+4. Lost? Press 'T' → always returns to today
+5. Breadcrumbs always show: March > Week 2 > Tuesday
+
+### AI-Powered Planning Flow
+1. Set monthly goal: "Launch new website"
+2. AI suggests breakdown: 
+   - Week 1: Finalize design
+   - Week 2: Development sprint
+   - Week 3: Content & testing
+   - Week 4: Launch & monitoring
+3. Accept or adjust AI's suggestions
+4. Each weekly milestone auto-generates daily tasks
+5. As you complete daily tasks, weekly and monthly progress updates automatically
+6. AI adjusts remaining week/month based on actual progress
+
+## Technical Considerations
+
+### Platform Strategy
+- Start with web app (responsive, works everywhere)
+- Native mobile apps for quick capture on the go
+- Desktop apps for focused planning sessions
+- Real-time sync across all devices
+
+### AI Implementation
+- Local processing for instant responses where possible
+- Cloud AI for complex reasoning and pattern analysis
+- Privacy-first: AI learns your patterns but data stays yours
+- Offline mode: core features work without connectivity
+
+### Data Philosophy
+- Plain text foundation (your data is portable)
+- Export to markdown, CSV, or calendar formats anytime
+- No vendor lock-in
+- Optional integrations (calendar sync, not required)
+
+## What Tempora Is NOT
+
+- Not a project management tool (no Gantt charts)
+- Not a habit tracker (no streaks or points)
+- Not a time tracker (no stopwatches)
+- Not a team collaboration platform (focused on personal use)
+- Not gamified (no achievements or badges)
+
+## Competitive Differentiation
+
+**vs. Todoist/Things**: More visual with monthly/weekly/daily context instead of endless lists. Natural time horizons that match how humans actually plan.
+
+**vs. Notion**: Focused scope with purposeful constraints. You open Tempora to plan your time, not build a knowledge base. Three views instead of infinite flexibility.
+
+**vs. Google Calendar**: Task-oriented, not just event-oriented. Daily view better for actual work. Monthly view shows tasks AND events together.
+
+**vs. Pen & Paper**: Never lose your planner. AI helps you plan better across timeframes. Automatic rescheduling. Tasks flow from month → week → day seamlessly.
+
+**vs. ClickUp/Asana**: Personal use, not team collaboration. Human-scale planning, not enterprise project management. Beautiful simplicity, not feature bloat.
+
+**vs. Structured/Sunsama**: Less rigid time-blocking required. More flexible across timeframes. AI that suggests rather than dictates. Notion-quality design.
+
+## Success Metrics
+
+**Engagement Metrics**
+- User opens Tempora daily (checks today's focus)
+- Weekly planning session completed 80%+ of weeks
+- Monthly planning ritual established within 3 months
+- Average session: 2-5 minutes daily, 10 minutes weekly planning
+- View distribution: 60% daily, 30% weekly, 10% monthly (natural usage pattern)
+
+**Effectiveness Metrics**
+- Task completion rate improves over time across all views
+- Users actually achieve monthly goals (tracked, not just set)
+- Weekly plans align with monthly objectives (AI helps maintain this)
+- Reduced task overflow week-to-week
+- Time estimation accuracy improves as AI learns
+
+**Satisfaction Metrics**
+- Users describe it as "the only planner I actually use"
+- NPS focused on "simple," "helpful," and "natural" feedback
+- Feature request rate low (sign of good core design)
+- Retention: 70%+ active after 3 months
+- Qualitative: "It thinks like I think"
+
+## Development Phases
+
+### Phase 1: MVP Core (3-4 months)
+**Weekly View Foundation**
+- Weekly grid interface (7-day view)
+- Basic task creation and management
+- Drag-and-drop functionality
+- Simple AI task parsing and date understanding
+- Clean Notion-inspired design system
+- Task completion and basic properties
+
+**Daily View**
+- Single-column today focus view
+- Smooth transition from weekly view
+- Basic prioritization
+- Quick add and task management
+
+**Basic View Switching**
+- Toggle between weekly and daily
+- Keyboard shortcuts (W, D, T)
+- Maintain context between views
+
+### Phase 2: Monthly View & AI Intelligence (2-3 months)
+**Monthly View**
+- Full calendar month grid
+- Important dates and events display
+- Drag tasks to days/weeks
+- Hover previews of days
+- Smooth zoom transitions from month → week → day
+
+**Cross-View Intelligence**
+- Tasks flow between all three views
+- Monthly goals suggest weekly breakdown
+- Weekly tasks populate daily view
+- Completion updates across all views
+- Smart rescheduling across timeframes
+
+**AI Enhancement**
+- Smart scheduling suggestions across views
+- Natural language processing for all timeframes
+- Task breakdown automation (monthly → weekly → daily)
+- Pattern recognition and insights
+- View-specific AI prompts
+
+### Phase 3: Polish & Power Features (2-3 months)
+**Advanced Planning**
+- Monthly goal tracking and milestones
+- Recurring tasks across all timeframes
+- Templates for daily/weekly/monthly reviews
+- Time blocking (optional, per view)
+- Dependencies between tasks
+
+**AI Maturity**
+- Daily/weekly/monthly review summaries
+- Cross-timeframe optimization suggestions
+- Personal pattern learning
+- Predictive scheduling
+- Context-aware recommendations
+
+**Experience Refinement**
+- Animations and micro-interactions
+- Dark mode perfection
+- Performance optimization
+- Accessibility features
+- Onboarding flow that teaches three-view system
+
+### Phase 4: Ecosystem Expansion (3-4 months)
+**Platform Expansion**
+- Native mobile apps (iOS/Android)
+- Desktop apps (Mac/Windows)
+- Real-time sync across devices
+- Offline mode for all views
+
+**Integrations**
+- Calendar sync (import events to monthly/weekly/daily)
+- Voice input with view context
+- Export (markdown, PDF calendar views)
+- API for power users
+
+**Advanced Features**
+- Customizable view layouts (keeping it simple)
+- Collaborative shared views (optional, limited)
+- Advanced filtering across timeframes
+- Time tracking (subtle, optional)
+
+### Phase 5: AI Evolution (Ongoing)
+- Deeper personalization
+- More sophisticated goal-task-action breakdown
+- Predictive monthly/weekly planning
+- Natural language for complex queries
+- Multi-view simultaneous display options
+
+## View Navigation Architecture
+
+### The Three-Level Hierarchy
+
+**Mental Model**: Think of time like a map you can zoom in and out of
+- **Monthly View (10,000 ft)**: The landscape—see terrain, major landmarks
+- **Weekly View (1,000 ft)**: The neighborhood—see streets, houses, details  
+- **Daily View (Ground level)**: The path—see exactly where to step next
+
+### Navigation Patterns
+
+**Primary Navigation Bar**
+- Always visible top bar with three view toggles: M | W | D
+- Current view highlighted with subtle underline
+- Today button (T) always present, returns to current day in any view
+- Breadcrumb shows context: "March 2024 > Week 2 > Tuesday 12"
+
+**Keyboard Navigation**
+```
+M - Monthly view
+W - Weekly view  
+D - Daily view
+T - Today (in current view)
+← → - Previous/Next (timeframe appropriate to view)
+Space - Quick add task
+⌘/Ctrl + K - Command palette
+```
+
+**Mouse/Touch Navigation**
+- Click any day in monthly → zoom to that week
+- Click any day in weekly → zoom to that day
+- Click breadcrumb segment → zoom back out
+- Smooth animation maintains spatial orientation
+- Pinch to zoom (mobile) between views
+
+**Smart Context Awareness**
+- App remembers your last view per device
+- Desktop defaults to weekly (planning mode)
+- Mobile defaults to daily (execution mode)
+- Time of day influences default: Morning = Daily, Sunday = Weekly, Month-end = Monthly
+
+### Cross-View Task Management
+
+**Task Hierarchy**
+```
+Monthly Goal
+├── Weekly Milestone 1
+│   ├── Daily Task 1.1
+│   ├── Daily Task 1.2
+│   └── Daily Task 1.3
+├── Weekly Milestone 2
+│   ├── Daily Task 2.1
+│   └── Daily Task 2.2
+```
+
+**Visual Representation**
+- Monthly: Goals shown as colored blocks spanning relevant weeks
+- Weekly: Milestones shown as section headers with daily tasks below
+- Daily: Individual tasks with parent context visible on hover
+
+**Drag & Drop Across Views**
+- Drag monthly goal to a week → becomes weekly milestone
+- Drag weekly task to a specific day → schedules it
+- Drag daily task to weekly view → unschedules but keeps in week
+- Drag daily task to monthly → AI suggests best week/day
+
+
+
+## Brand Personality
+
+Tempora is:
+- **Calm** not chaotic
+- **Smart** not complicated
+- **Minimal** not bare
+- **Helpful** not bossy
+- **Modern** not trendy
+- **Focused** not scattered
+- **Flexible** not rigid
+
+## Tagline Options
+
+- "Plan your month, week, and day—simplified"
+- "Think in months. Plan in weeks. Execute daily."
+- "Your time, at every scale"
+- "From big picture to today's focus"
+- "Month, week, day. Seamlessly simple."
+- "Natural planning, powered by AI"
+- "See your time clearly"
+
+---
+
+## Next Steps
+
+1. Create interactive prototype demonstrating smooth transitions between monthly, weekly, and daily views
+2. Define AI behavior and response patterns for each view and cross-view intelligence
+3. Design core user flows (monthly planning, weekly breakdown, daily execution, view transitions)
+4. Develop design system based on Notion principles with view-specific adaptations
+5. Build technical architecture for AI integration across timeframes
+6. Create animation prototypes for zoom transitions and spatial context
+7. Test with small user group focused on "simplicity" and "natural flow" feedback
+8. Define data model for hierarchical task relationships (monthly → weekly → daily)
