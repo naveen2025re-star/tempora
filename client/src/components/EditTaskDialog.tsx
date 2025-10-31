@@ -30,6 +30,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { cn } from "@/lib/utils";
 
 interface EditTaskDialogProps {
   task: Task;
@@ -52,7 +53,20 @@ export function EditTaskDialog({
   const [category, setCategory] = useState(task.category || "");
   const [timeEstimate, setTimeEstimate] = useState(task.timeEstimate?.toString() || "");
   const [tags, setTags] = useState(task.tags?.join(", ") || "");
+  const [points, setPoints] = useState(task.points?.toString() || "");
+  const [color, setColor] = useState(task.color || "");
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
+
+  const taskColors = [
+    { value: "", label: "None", colorClass: "bg-gray-200 dark:bg-gray-700" },
+    { value: "red", label: "Red", colorClass: "bg-red-500" },
+    { value: "orange", label: "Orange", colorClass: "bg-orange-500" },
+    { value: "yellow", label: "Yellow", colorClass: "bg-yellow-500" },
+    { value: "green", label: "Green", colorClass: "bg-green-500" },
+    { value: "blue", label: "Blue", colorClass: "bg-blue-500" },
+    { value: "purple", label: "Purple", colorClass: "bg-purple-500" },
+    { value: "pink", label: "Pink", colorClass: "bg-pink-500" },
+  ];
 
   const handleSave = () => {
     const updates: Partial<Task> = {
@@ -62,6 +76,8 @@ export function EditTaskDialog({
       category: category.trim() || null,
       timeEstimate: timeEstimate ? parseInt(timeEstimate) : null,
       tags: tags.trim() ? tags.split(",").map(t => t.trim()).filter(Boolean) : null,
+      points: points ? parseInt(points) : null,
+      color: color || null,
     };
     
     onUpdate(task.id, updates);
@@ -158,14 +174,50 @@ export function EditTaskDialog({
               </div>
               
               <div className="grid gap-2">
-                <Label htmlFor="tags">Tags (comma separated)</Label>
+                <Label htmlFor="points">Points</Label>
                 <Input
-                  id="tags"
-                  value={tags}
-                  onChange={(e) => setTags(e.target.value)}
-                  placeholder="e.g., urgent, review"
-                  data-testid="input-edit-tags"
+                  id="points"
+                  type="number"
+                  value={points}
+                  onChange={(e) => setPoints(e.target.value)}
+                  placeholder="e.g., 5"
+                  min="0"
+                  data-testid="input-edit-points"
                 />
+              </div>
+            </div>
+            
+            <div className="grid gap-2">
+              <Label htmlFor="tags">Tags (comma separated)</Label>
+              <Input
+                id="tags"
+                value={tags}
+                onChange={(e) => setTags(e.target.value)}
+                placeholder="e.g., urgent, review"
+                data-testid="input-edit-tags"
+              />
+            </div>
+            
+            <div className="grid gap-2">
+              <Label>Color</Label>
+              <div className="flex gap-2 flex-wrap">
+                {taskColors.map((colorOption) => (
+                  <button
+                    key={colorOption.value}
+                    type="button"
+                    onClick={() => setColor(colorOption.value)}
+                    className={cn(
+                      "w-10 h-10 rounded-lg border-2 transition-all",
+                      color === colorOption.value
+                        ? "border-foreground scale-110"
+                        : "border-transparent hover:scale-105",
+                      colorOption.colorClass
+                    )}
+                    title={colorOption.label}
+                    data-testid={`button-color-${colorOption.value || "none"}`}
+                    aria-label={`Set color to ${colorOption.label}`}
+                  />
+                ))}
               </div>
             </div>
           </div>

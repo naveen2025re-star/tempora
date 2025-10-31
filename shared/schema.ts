@@ -22,6 +22,8 @@ export const tasks = pgTable("tasks", {
   category: text("category"),
   timeEstimate: integer("time_estimate"),
   tags: text("tags").array(),
+  points: integer("points"),
+  color: text("color"),
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });
 
@@ -91,6 +93,7 @@ export type InsertAISuggestion = z.infer<typeof insertAISuggestionSchema>;
 export type ViewType = "monthly" | "weekly" | "daily";
 export type TaskPriority = "low" | "medium" | "high";
 export type TaskCategory = "work" | "personal" | "errands" | "health";
+export type TaskColor = "gray" | "red" | "orange" | "yellow" | "green" | "blue" | "purple" | "pink";
 export type AISuggestionType = 
   | "morning_brief" 
   | "task_breakdown" 

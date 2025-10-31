@@ -55,6 +55,16 @@ export function TaskCard({
     spacious: "px-4 py-3",
   };
 
+  const colorClasses: Record<string, string> = {
+    red: "border-l-red-500 dark:border-l-red-400",
+    orange: "border-l-orange-500 dark:border-l-orange-400",
+    yellow: "border-l-yellow-500 dark:border-l-yellow-400",
+    green: "border-l-green-500 dark:border-l-green-400",
+    blue: "border-l-blue-500 dark:border-l-blue-400",
+    purple: "border-l-purple-500 dark:border-l-purple-400",
+    pink: "border-l-pink-500 dark:border-l-pink-400",
+  };
+
   return (
     <div
       ref={setNodeRef}
@@ -64,6 +74,7 @@ export function TaskCard({
         task.completed && "opacity-60",
         isDragging && "opacity-30",
         paddingClasses[variant],
+        task.color && colorClasses[task.color] && `border-l-4 ${colorClasses[task.color]}`,
         className
       )}
       onMouseEnter={() => setIsHovered(true)}
@@ -91,35 +102,45 @@ export function TaskCard({
         />
         
         <div className="flex-1 min-w-0">
-          {isEditing ? (
-            <input
-              type="text"
-              value={editedTitle}
-              onChange={(e) => setEditedTitle(e.target.value)}
-              onBlur={handleTitleSave}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") handleTitleSave();
-                if (e.key === "Escape") {
-                  setEditedTitle(task.title);
-                  setIsEditing(false);
-                }
-              }}
-              className="w-full bg-transparent border-none outline-none text-base font-normal focus:ring-2 focus:ring-ring rounded px-1 -ml-1"
-              autoFocus
-              data-testid={`task-input-${task.id}`}
-            />
-          ) : (
-            <div
-              onClick={() => setIsEditing(true)}
-              className={cn(
-                "text-base font-normal cursor-text leading-relaxed",
-                task.completed && "line-through"
-              )}
-              data-testid={`task-title-${task.id}`}
-            >
-              {task.title}
-            </div>
-          )}
+          <div className="flex items-center gap-2">
+            {task.points && (
+              <span 
+                className="flex-shrink-0 flex items-center justify-center w-6 h-6 rounded-full bg-primary/10 text-primary text-xs font-semibold"
+                data-testid={`task-points-${task.id}`}
+              >
+                {task.points}
+              </span>
+            )}
+            {isEditing ? (
+              <input
+                type="text"
+                value={editedTitle}
+                onChange={(e) => setEditedTitle(e.target.value)}
+                onBlur={handleTitleSave}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") handleTitleSave();
+                  if (e.key === "Escape") {
+                    setEditedTitle(task.title);
+                    setIsEditing(false);
+                  }
+                }}
+                className="w-full bg-transparent border-none outline-none text-base font-normal focus:ring-2 focus:ring-ring rounded px-1 -ml-1"
+                autoFocus
+                data-testid={`task-input-${task.id}`}
+              />
+            ) : (
+              <div
+                onClick={() => setIsEditing(true)}
+                className={cn(
+                  "text-base font-normal cursor-text leading-relaxed",
+                  task.completed && "line-through"
+                )}
+                data-testid={`task-title-${task.id}`}
+              >
+                {task.title}
+              </div>
+            )}
+          </div>
           
           {(task.description || task.timeEstimate || task.category || task.tags) && (
             <div className="space-y-1 mt-1">
