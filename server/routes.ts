@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertTaskSchema, insertGoalSchema, insertAISuggestionSchema } from "@shared/schema";
+import { insertTaskSchema, insertGoalSchema, insertAISuggestionSchema, insertFocusSessionSchema } from "@shared/schema";
 import { parseNaturalLanguage, generateViewSuggestion, breakdownGoal } from "./ai";
 import { z } from "zod";
 import { requireAuth } from "./auth";
@@ -285,6 +285,51 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error deleting suggestion:", error);
       res.status(500).json({ error: "Failed to delete suggestion" });
+    }
+  });
+
+  app.get("/api/focus-sessions", requireAuth, async (req, res) => {
+    try {
+      const userId = (req.user as User).id;
+      const sessions = await storage.getFocusSessions(userId);
+      res.json(sessions);
+    } catch (error) {
+      console.error("Error fetching focus sessions:", error);
+      res.status(500).json({ error: "Failed to fetch focus sessions" });
+    }
+  });
+
+  app.post("/api/focus-sessions", requireAuth, async (req, res) => {
+    try {
+      const userId = (req.user as User).id;
+      const validatedData = insertFocusSessionSchema.parse(req.body);
+      const session = await storage.createFocusSession(validatedData, userId);
+      res.status(201).json(session);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        res.status(400).json({ error: "Invalid focus session data", details: error.errors });
+      } else {
+        console.error("Error creating focus session:", error);
+        res.status(500).json({ error: "Failed to create focus session" });
+      }
+    }
+  });
+
+  app.patch("/api/focus-sessions/:id/complete", requireAuth, async (req, res) => {
+    try {
+      const userId = (req.user as User).id;
+      const { id } = req.params;
+      
+      const completedSession = await storage.completeFocusSession(id, userId);
+      if (!completedSession) {
+        res.status(404).json({ error: "Focus session not found" });
+        return;
+      }
+      
+      res.json(completedSession);
+    } catch (error) {
+      console.error("Error completing focus session:", error);
+      res.status(500).json({ error: "Failed to complete focus session" });
     }
   });
 

@@ -1,6 +1,6 @@
-import { type Task, type InsertTask, type Goal, type InsertGoal, type AISuggestion, type InsertAISuggestion, type User, type InsertUser, users, tasks, goals, aiSuggestions } from "@shared/schema";
+import { type Task, type InsertTask, type Goal, type InsertGoal, type AISuggestion, type InsertAISuggestion, type User, type InsertUser, type FocusSession, type InsertFocusSession, users, tasks, goals, aiSuggestions, focusSessions } from "@shared/schema";
 import { db } from "./db";
-import { eq, and, gte, lte } from "drizzle-orm";
+import { eq, and, gte, lte, desc } from "drizzle-orm";
 import bcrypt from "bcryptjs";
 
 export interface IStorage {
@@ -32,6 +32,12 @@ export interface IStorage {
   createSuggestion(suggestion: InsertAISuggestion, userId: string): Promise<AISuggestion>;
   updateSuggestion(id: string, userId: string, updates: Partial<AISuggestion>): Promise<AISuggestion | undefined>;
   deleteSuggestion(id: string, userId: string): Promise<boolean>;
+
+  // Focus session methods
+  getFocusSessions(userId: string): Promise<FocusSession[]>;
+  getFocusSessionById(id: string, userId: string): Promise<FocusSession | undefined>;
+  createFocusSession(session: InsertFocusSession, userId: string): Promise<FocusSession>;
+  completeFocusSession(id: string, userId: string): Promise<FocusSession | undefined>;
 }
 
 export class DbStorage implements IStorage {
@@ -181,6 +187,39 @@ export class DbStorage implements IStorage {
       .where(and(eq(aiSuggestions.id, id), eq(aiSuggestions.userId, userId)))
       .returning();
     return result.length > 0;
+  }
+
+  // Focus session methods
+  async getFocusSessions(userId: string): Promise<FocusSession[]> {
+    return await db.select().from(focusSessions)
+      .where(eq(focusSessions.userId, userId))
+      .orderBy(desc(focusSessions.startedAt));
+  }
+
+  async getFocusSessionById(id: string, userId: string): Promise<FocusSession | undefined> {
+    const [session] = await db.select().from(focusSessions).where(
+      and(eq(focusSessions.id, id), eq(focusSessions.userId, userId))
+    );
+    return session;
+  }
+
+  async createFocusSession(insertSession: InsertFocusSession, userId: string): Promise<FocusSession> {
+    const [session] = await db.insert(focusSessions).values({
+      ...insertSession,
+      userId,
+    }).returning();
+    return session;
+  }
+
+  async completeFocusSession(id: string, userId: string): Promise<FocusSession | undefined> {
+    const [session] = await db.update(focusSessions)
+      .set({ 
+        completed: true, 
+        completedAt: new Date() 
+      })
+      .where(and(eq(focusSessions.id, id), eq(focusSessions.userId, userId)))
+      .returning();
+    return session;
   }
 }
 

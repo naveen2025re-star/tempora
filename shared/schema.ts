@@ -48,6 +48,17 @@ export const aiSuggestions = pgTable("ai_suggestions", {
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });
 
+export const focusSessions = pgTable("focus_sessions", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  taskId: varchar("task_id").references(() => tasks.id, { onDelete: "set null" }),
+  duration: integer("duration").notNull(),
+  completed: boolean("completed").notNull().default(false),
+  musicEnabled: boolean("music_enabled").notNull().default(false),
+  startedAt: timestamp("started_at").notNull().defaultNow(),
+  completedAt: timestamp("completed_at"),
+});
+
 export const insertUserSchema = createInsertSchema(users).omit({
   id: true,
   createdAt: true,
@@ -79,6 +90,13 @@ export const insertAISuggestionSchema = createInsertSchema(aiSuggestions).omit({
   createdAt: true,
 });
 
+export const insertFocusSessionSchema = createInsertSchema(focusSessions).omit({
+  id: true,
+  userId: true,
+  startedAt: true,
+  completedAt: true,
+});
+
 export type User = typeof users.$inferSelect;
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type LoginCredentials = z.infer<typeof loginSchema>;
@@ -88,6 +106,8 @@ export type Goal = typeof goals.$inferSelect;
 export type InsertGoal = z.infer<typeof insertGoalSchema>;
 export type AISuggestion = typeof aiSuggestions.$inferSelect;
 export type InsertAISuggestion = z.infer<typeof insertAISuggestionSchema>;
+export type FocusSession = typeof focusSessions.$inferSelect;
+export type InsertFocusSession = z.infer<typeof insertFocusSessionSchema>;
 
 export type ViewType = "monthly" | "weekly" | "daily";
 export type TaskPriority = "low" | "medium" | "high";

@@ -34,6 +34,9 @@ Preferred communication style: Simple, everyday language.
 - Three distinct view components (MonthlyView, WeeklyView, DailyView) with shared navigation
 - Keyboard shortcuts for rapid view switching (M/W/D keys)
 - Theme persistence using localStorage with manual dark/light mode toggle
+- Focus Mode with Pomodoro timer (25/5/15 min presets + custom durations)
+- Optional background focus music using Web Audio API synthesized tones
+- Rich text editing for task descriptions using Tiptap (bold, italic, lists, headings)
 
 **Design System:**
 - Typography: Inter for general text, JetBrains Mono for dates/times
@@ -55,12 +58,13 @@ Preferred communication style: Simple, everyday language.
 - `/api/suggestions` - AI-generated insights and recommendations
 - `/api/tasks/parse` - Natural language input parsing endpoint
 - `/api/goals/breakdown` - AI-powered goal decomposition
+- `/api/focus-sessions` - Focus mode session tracking with Pomodoro timer support
 
 **Storage Layer:**
 - Abstracted storage interface (IStorage) allowing multiple implementations
-- Current implementation: In-memory storage (MemStorage) using Map data structures
-- Schema defined with Drizzle ORM for future PostgreSQL integration
-- Data models: Tasks, Goals, AI Suggestions with relationships and metadata
+- Current implementation: PostgreSQL database using Drizzle ORM
+- Schema defined with Drizzle ORM for type-safe database operations
+- Data models: Tasks, Goals, AI Suggestions, Focus Sessions with relationships and metadata
 
 **AI Integration:**
 - OpenAI API integration via Replit's AI Integrations service
@@ -96,6 +100,13 @@ Preferred communication style: Simple, everyday language.
 - Accept/dismiss state tracking
 - JSON metadata field for extensibility
 
+**Focus Sessions:**
+- Pomodoro timer tracking with customizable durations
+- Optional task association for focused work sessions
+- Music enabled flag for background focus music
+- Completion tracking with timestamps
+- Session history for productivity insights
+
 ### Development Environment
 
 **Build Configuration:**
@@ -118,9 +129,9 @@ Preferred communication style: Simple, everyday language.
 ## External Dependencies
 
 **Database:**
-- Configured for PostgreSQL via Drizzle ORM (currently using in-memory storage)
-- Neon Database serverless driver for production deployment
-- Migration system ready (drizzle-kit) for schema evolution
+- PostgreSQL via Drizzle ORM with Neon Database serverless driver
+- Full production database with migrations for tasks, goals, AI suggestions, and focus sessions
+- Schema evolution via drizzle-kit migrations
 - Connection via DATABASE_URL environment variable
 
 **AI Services:**

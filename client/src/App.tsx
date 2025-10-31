@@ -8,6 +8,7 @@ import { NavigationBar } from "./components/NavigationBar";
 import { MonthlyView } from "./components/MonthlyView";
 import { WeeklyView } from "./components/WeeklyView";
 import { DailyView } from "./components/DailyView";
+import { FocusMode } from "./components/FocusMode";
 import AuthPage from "./pages/auth";
 import type { ViewType, Task, Goal, AISuggestion, User } from "@shared/schema";
 import { format } from "date-fns";
@@ -24,6 +25,7 @@ import {
   rectIntersection
 } from "@dnd-kit/core";
 import { Button } from "@/components/ui/button";
+import { Focus } from "lucide-react";
 
 function PlannerApp() {
   const { toast } = useToast();
@@ -33,6 +35,7 @@ function PlannerApp() {
   const [currentDate, setCurrentDate] = useState(new Date());
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [activeTask, setActiveTask] = useState<Task | null>(null);
+  const [showFocusMode, setShowFocusMode] = useState(false);
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
@@ -383,6 +386,15 @@ function PlannerApp() {
           user={user}
           onLogout={handleLogout}
         />
+        
+        <Button
+          onClick={() => setShowFocusMode(true)}
+          className="fixed bottom-8 right-8 rounded-full w-14 h-14 shadow-lg z-40"
+          size="icon"
+          data-testid="button-open-focus"
+        >
+          <Focus className="w-6 h-6" />
+        </Button>
 
         <div
           className={cn(
@@ -440,6 +452,13 @@ function PlannerApp() {
           </div>
         ) : null}
       </DragOverlay>
+      
+      {showFocusMode && (
+        <FocusMode
+          onClose={() => setShowFocusMode(false)}
+          tasks={tasks}
+        />
+      )}
     </DndContext>
   );
 }
