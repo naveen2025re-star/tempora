@@ -58,9 +58,9 @@ export function MonthlyView({
   const currentMonthGoals = goals.filter(g => g.month === format(currentDate, "yyyy-MM"));
 
   return (
-    <div className="flex gap-6 h-[calc(100vh-4rem)] p-6 max-w-[1400px] mx-auto">
-      <div className="flex-1 flex flex-col min-w-0">
-        <div className="flex items-center justify-between mb-6">
+    <div className="flex gap-6 h-[calc(100vh-4rem)] p-6 max-w-[1400px] mx-auto overflow-hidden">
+      <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
+        <div className="flex items-center justify-between mb-6 shrink-0">
           <div className="flex items-center gap-4">
             <h2 className="text-2xl font-medium font-mono">
               {format(currentDate, "MMMM yyyy")}
@@ -95,37 +95,39 @@ export function MonthlyView({
           </div>
         </div>
 
-        <div className="grid grid-cols-7 gap-px bg-border rounded-lg overflow-hidden flex-1">
-          {weekDays.map((day) => (
-            <div
-              key={day}
-              className="bg-muted px-2 py-3 text-center text-sm font-medium text-muted-foreground"
-            >
-              {day}
-            </div>
-          ))}
-          
-          {days.map((day, i) => {
-            const dayTasks = getTasksForDate(day);
-            const isCurrentMonth = day.getMonth() === currentDate.getMonth();
-            const isWeekend = getDay(day) === 0 || getDay(day) === 6;
-            const dateStr = format(day, "yyyy-MM-dd");
+        <div className="flex-1 overflow-auto min-h-0">
+          <div className="grid grid-cols-7 gap-px bg-border rounded-lg overflow-hidden min-h-full">
+            {weekDays.map((day) => (
+              <div
+                key={day}
+                className="bg-muted px-2 py-3 text-center text-sm font-medium text-muted-foreground sticky top-0 z-10"
+              >
+                {day}
+              </div>
+            ))}
             
-            return (
-              <MonthlyDayCell
-                key={i}
-                day={day}
-                dateStr={dateStr}
-                dayTasks={dayTasks}
-                isCurrentMonth={isCurrentMonth}
-                isWeekend={isWeekend}
-                onDayClick={onDayClick}
-                onTaskToggle={onTaskToggle}
-                onTaskUpdate={onTaskUpdate}
-                onTaskDelete={onTaskDelete}
-              />
-            );
-          })}
+            {days.map((day, i) => {
+              const dayTasks = getTasksForDate(day);
+              const isCurrentMonth = day.getMonth() === currentDate.getMonth();
+              const isWeekend = getDay(day) === 0 || getDay(day) === 6;
+              const dateStr = format(day, "yyyy-MM-dd");
+              
+              return (
+                <MonthlyDayCell
+                  key={i}
+                  day={day}
+                  dateStr={dateStr}
+                  dayTasks={dayTasks}
+                  isCurrentMonth={isCurrentMonth}
+                  isWeekend={isWeekend}
+                  onDayClick={onDayClick}
+                  onTaskToggle={onTaskToggle}
+                  onTaskUpdate={onTaskUpdate}
+                  onTaskDelete={onTaskDelete}
+                />
+              );
+            })}
+          </div>
         </div>
       </div>
 
