@@ -80,7 +80,7 @@ export function FocusMode({ onClose, tasks }: FocusModeProps) {
   const handleStart = async () => {
     if (!isRunning && !sessionId) {
       const session = await createSessionMutation.mutateAsync({
-        taskId: selectedTask || null,
+        taskId: selectedTask && selectedTask !== "none" ? selectedTask : null,
         duration: TIMER_PRESETS[timerPreset].duration,
         musicEnabled,
       });
@@ -201,7 +201,7 @@ export function FocusMode({ onClose, tasks }: FocusModeProps) {
                 <SelectValue placeholder="Select a task to focus on" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="">No specific task</SelectItem>
+                <SelectItem value="none">No specific task</SelectItem>
                 {incompleteTasks.map(task => (
                   <SelectItem key={task.id} value={task.id}>
                     {task.title}
