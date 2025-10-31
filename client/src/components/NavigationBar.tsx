@@ -1,6 +1,6 @@
 import { type ViewType, type User } from "@shared/schema";
 import { Button } from "@/components/ui/button";
-import { Calendar, CalendarDays, CalendarClock, Sun, Moon, LogOut, User as UserIcon } from "lucide-react";
+import { Calendar, CalendarDays, CalendarClock, Sun, Moon, LogOut, User as UserIcon, Timer } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { QuickAddInput } from "./QuickAddInput";
 import { useEffect, useState } from "react";
@@ -20,6 +20,7 @@ interface NavigationBarProps {
   breadcrumbs: string[];
   user?: User | null;
   onLogout?: () => void;
+  onOpenFocus?: () => void;
 }
 
 export function NavigationBar({ 
@@ -28,7 +29,8 @@ export function NavigationBar({
   onQuickAdd,
   breadcrumbs,
   user,
-  onLogout
+  onLogout,
+  onOpenFocus
 }: NavigationBarProps) {
   const [isDark, setIsDark] = useState(false);
 
@@ -122,6 +124,20 @@ export function NavigationBar({
               </Button>
             ))}
           </div>
+
+          {onOpenFocus && (
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={onOpenFocus}
+              className="gap-1.5"
+              data-testid="button-open-focus"
+              title="Focus Mode (F)"
+            >
+              <Timer className="w-4 h-4" />
+              <span className="hidden lg:inline">Focus</span>
+            </Button>
+          )}
 
           <Button
             size="icon"
