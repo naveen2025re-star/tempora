@@ -154,7 +154,7 @@ function DayColumn({
     <div
       ref={setNodeRef}
       className={cn(
-        "bg-background flex flex-col min-h-[600px]",
+        "bg-background flex flex-col h-full",
         isWeekend && "bg-muted/20",
         today && "bg-primary/5",
         isOver && "bg-primary/10 ring-2 ring-primary/30 ring-inset"
@@ -163,7 +163,7 @@ function DayColumn({
     >
       <div
         className={cn(
-          "sticky top-0 z-10 border-b bg-background/95 backdrop-blur p-4 cursor-pointer",
+          "border-b bg-background/95 backdrop-blur p-4 cursor-pointer shrink-0",
           today && "border-primary/30 bg-primary/5"
         )}
         onClick={() => onDayClick(day)}
@@ -182,7 +182,7 @@ function DayColumn({
         </div>
       </div>
 
-      <div className="flex-1 overflow-y-auto p-4 space-y-2">
+      <div className="flex-1 overflow-y-auto overflow-x-hidden p-4 space-y-2 min-h-0">
         {dayTasks.map((task) => (
           <TaskCard
             key={task.id}

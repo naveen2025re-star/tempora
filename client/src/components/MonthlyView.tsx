@@ -129,8 +129,8 @@ export function MonthlyView({
         </div>
       </div>
 
-      <div className="w-80 flex flex-col gap-4">
-        <div className="flex items-center justify-between">
+      <div className="w-80 flex flex-col gap-4 overflow-hidden">
+        <div className="flex items-center justify-between shrink-0">
           <h3 className="text-lg font-medium">Monthly Goals</h3>
           <Button
             size="sm"
@@ -142,43 +142,45 @@ export function MonthlyView({
           </Button>
         </div>
 
-        <div className="flex flex-col gap-3">
-          {currentMonthGoals.length === 0 ? (
-            <div className="text-sm text-muted-foreground italic text-center py-8">
-              No goals for this month yet.
-              <br />
-              Add your first monthly goal!
-            </div>
-          ) : (
-            currentMonthGoals.map((goal) => (
-              <div
-                key={goal.id}
-                className="p-4 rounded-lg border bg-card"
-                data-testid={`goal-card-${goal.id}`}
-              >
-                <h4 className="font-medium mb-2">{goal.title}</h4>
-                {goal.description && (
-                  <p className="text-sm text-muted-foreground mb-3">
-                    {goal.description}
-                  </p>
-                )}
-                <div className="flex items-center gap-2">
-                  <div className="flex-1 h-2 bg-muted rounded-full overflow-hidden">
-                    <div
-                      className="h-full bg-primary transition-all duration-300"
-                      style={{ width: `${goal.progress}%` }}
-                    />
-                  </div>
-                  <span className="text-xs font-mono text-muted-foreground">
-                    {goal.progress}%
-                  </span>
-                </div>
+        <div className="flex-1 overflow-y-auto overflow-x-hidden min-h-0">
+          <div className="flex flex-col gap-3 pb-4">
+            {currentMonthGoals.length === 0 ? (
+              <div className="text-sm text-muted-foreground italic text-center py-8">
+                No goals for this month yet.
+                <br />
+                Add your first monthly goal!
               </div>
-            ))
-          )}
+            ) : (
+              currentMonthGoals.map((goal) => (
+                <div
+                  key={goal.id}
+                  className="p-4 rounded-lg border bg-card"
+                  data-testid={`goal-card-${goal.id}`}
+                >
+                  <h4 className="font-medium mb-2">{goal.title}</h4>
+                  {goal.description && (
+                    <p className="text-sm text-muted-foreground mb-3">
+                      {goal.description}
+                    </p>
+                  )}
+                  <div className="flex items-center gap-2">
+                    <div className="flex-1 h-2 bg-muted rounded-full overflow-hidden">
+                      <div
+                        className="h-full bg-primary transition-all duration-300"
+                        style={{ width: `${goal.progress}%` }}
+                      />
+                    </div>
+                    <span className="text-xs font-mono text-muted-foreground">
+                      {goal.progress}%
+                    </span>
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
         </div>
 
-        <div className="mt-auto pt-4 border-t">
+        <div className="shrink-0 pt-4 border-t">
           <div className="text-xs text-muted-foreground space-y-1">
             <div>Total tasks: {tasks.length}</div>
             <div>Completed: {tasks.filter(t => t.completed).length}</div>
@@ -230,10 +232,10 @@ function MonthlyDayCell({
       )}
       data-testid={`day-cell-${dateStr}`}
     >
-      <div className="flex flex-col h-full">
+      <div className="flex flex-col h-full min-h-0">
         <div 
           className={cn(
-            "text-sm font-medium mb-2 cursor-pointer flex items-center justify-between",
+            "text-sm font-medium mb-2 cursor-pointer flex items-center justify-between shrink-0",
             isToday(day) && "text-primary font-semibold"
           )}
           onClick={(e) => {
@@ -251,7 +253,7 @@ function MonthlyDayCell({
           )}
         </div>
         
-        <div className="flex flex-col gap-1 flex-1 overflow-hidden">
+        <div className="flex flex-col gap-1 flex-1 overflow-hidden min-h-0">
           {!isExpanded ? (
             <>
               {dayTasks.slice(0, 2).map((task) => (
@@ -283,7 +285,7 @@ function MonthlyDayCell({
               )}
             </>
           ) : (
-            <div className="space-y-1 overflow-y-auto">
+            <div className="space-y-1 overflow-y-auto overflow-x-hidden min-h-0">
               {dayTasks.map((task) => (
                 <TaskCard
                   key={task.id}
