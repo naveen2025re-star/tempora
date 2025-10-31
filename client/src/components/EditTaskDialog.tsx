@@ -128,12 +128,12 @@ export function EditTaskDialog({
               
               <div className="grid gap-2">
                 <Label htmlFor="category">Category</Label>
-                <Select value={category} onValueChange={setCategory}>
+                <Select value={category || "none"} onValueChange={(v) => setCategory(v === "none" ? "" : v)}>
                   <SelectTrigger data-testid="select-edit-category">
                     <SelectValue placeholder="Select category" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="">None</SelectItem>
+                    <SelectItem value="none">None</SelectItem>
                     <SelectItem value="work">Work</SelectItem>
                     <SelectItem value="personal">Personal</SelectItem>
                     <SelectItem value="errands">Errands</SelectItem>
