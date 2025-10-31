@@ -137,9 +137,11 @@ export function TaskCard({
           {(task.description || task.timeEstimate || task.category || task.tags) && (
             <div className="space-y-1 mt-1">
               {task.description && (
-                <p className="text-sm text-muted-foreground line-clamp-2" data-testid={`task-description-${task.id}`}>
-                  {task.description}
-                </p>
+                <div 
+                  className="text-sm text-muted-foreground line-clamp-2 prose prose-sm dark:prose-invert max-w-none [&>*]:my-0 [&>ul]:my-1 [&>ol]:my-1" 
+                  data-testid={`task-description-${task.id}`}
+                  dangerouslySetInnerHTML={{ __html: task.description }}
+                />
               )}
               {(task.timeEstimate || task.category || task.tags) && (
                 <div className="flex items-center gap-2 text-xs text-muted-foreground">
